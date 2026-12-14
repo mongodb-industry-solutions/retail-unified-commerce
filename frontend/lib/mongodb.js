@@ -16,9 +16,7 @@ if (!isBuild) {
 
 const uri = process.env.MONGODB_URI || "mongodb://localhost:27017";
 const dbName = process.env.DB_NAME || "default";
-const options = {  
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
+const options = {
   directConnection: uri.includes(".mongodb.net") ? false : true,
   maxPoolSize: 50,          // handle more concurrent server requests
   minPoolSize: 5,
